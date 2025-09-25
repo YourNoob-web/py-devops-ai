@@ -1,0 +1,23 @@
+envs:
+  dev:
+    ec2_host: ""
+    s3_bucket: ""
+
+  staging:
+    ec2_host: "ec2-3-88-191-163.compute-1.amazonaws.com"
+    s3_bucket: "tarun-portfolio-final-site"
+    artifacts_prefix: "releases"
+    deploy:
+      mode: "docker"         # or "systemd"
+      container_name: "pydevops"
+      container_port: 80     # Nginx listens on 80
+      host_port: 80          # EC2 exposes 80
+      instance_id: "i-09358575c89badfe1"
+    ai:
+      provider: ollama
+      model: "tinyllama"
+      endpoint: "http://localhost:11434/api/generate"
+
+  prod:
+    ec2_host: ""
+    s3_bucket: ""
